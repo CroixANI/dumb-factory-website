@@ -1,0 +1,243 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title data-i18n="title"></title>
+<script>
+const locales = new Map()
+function registerLocale(messages) {
+ const code = document.currentScript.src.split('/').pop().split('.')[0]
+ locales.set(code, messages)
+}
+</script>
+<script src="locales/en.js"></script>
+<script src="locales/ru.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#0b0c0e;color:#e8e9eb;font:16px system-ui;max-width:1380px;padding:0 6%}header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:22px}header{height:84px;border-bottom:1px solid #292d34}a{color:inherit;text-decoration:none}nav,footer{font-size:14px;color:#b1b8c5}a:hover,em,small{color:#8fb0ff}b,small,code,button{font:13px ui-monospace,Menlo,monospace}b{font-size:17px;font-weight:bold}small{font-size:11px;letter-spacing:1.6px}em{font-style:normal}main{display:grid;grid-template-columns:48% 52%;align-items:center;padding:55px 0 64px}h1{font-size:clamp(72px,8.5vw,120px);letter-spacing:-.075em;line-height:.91;margin:26px 0}p{color:#adb4c1;line-height:1.6;max-width:440px;font-size:18px}.cta{display:inline-block;background:#92b3ff;color:#091020;padding:15px 21px;margin-top:14px;font-weight:600;border-radius:4px}.cta:hover{background:#bdd1ff;color:black}svg{width:100%;display:block}section,footer{border-top:1px solid #30343c;padding:35px 0}h2{font-size:clamp(28px,3vw,44px);letter-spacing:-.05em;margin:10px 0 25px}button{cursor:pointer;background:none;color:#b5bcc9;border:0;padding:16px}button:hover,button.active{background:#1b263c;color:#a6c1ff}article{background:#121419;border:1px solid #30343c;padding:25px}#tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #30343c}article p{max-width:680px;font-size:16px}h3{font-size:24px;margin-bottom:0}details{border-top:1px solid #292d34;padding:21px 0}summary{cursor:pointer}details p{max-width:720px;font-size:16px}html{scroll-behavior:smooth}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:44px 0 10px}header{height:66px}nav{gap:12px;font-size:13px}b{font-size:14px}#tabs{grid-template-columns:1fr 1fr}.row{align-items:start;gap:6px;flex-direction:column}main p{font-size:16px}}
+:root{--g:#5fd39a;--y:#f5c96a;--r:#ff8a80;--line:#2e3238}
+section{padding:60px 0}main{padding:38px 0}h1{font-size:clamp(72px,8vw,116px)}h3{margin:12px 0;font-weight:550;letter-spacing:-.03em}
+main h3{font-size:clamp(20px,2vw,29px)}main p{font-size:17px}
+button{color:inherit}button:hover,button.active{background:#8fb0ff22;color:inherit}
+button.active{box-shadow:inset 0 -2px #8fb0ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.grid>div{background:#111317;padding:30px}
+.grid p{font-size:16px;margin:0}.grid code{color:#8fb0ff;font-size:19px}
+#steps,#views{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+#steps button{flex:auto}
+#story{padding:16px 0;min-height:145px}#story p{margin:0}
+#advance,#theme{border:1px solid #808da966;padding:10px 14px}
+label{display:block;margin:20px 0;font-size:14px}
+output{float:right;font:16px monospace;color:#aac6ff}
+input{display:block;width:100%;margin:12px 0;height:20px;accent-color:#8fb0ff;cursor:pointer}
+#result{display:flex;flex-direction:column;justify-content:center}
+#score{font:64px monospace;letter-spacing:-.07em}
+#bar{height:8px;position:relative;margin:24px 0}
+#marker{position:absolute;height:20px;top:-6px;background:white;width:3px;box-shadow:0 0 0 2px #111317}
+#panel{background:#101216;color:#e8e9eb;border:1px solid var(--line);padding:22px;--rule:#30343c}
+html[data-theme=light] #panel{background:#fafafa;color:#151921;--rule:#ccd2dc;--g:#11744a}
+#panel .row{margin-bottom:20px}
+table{width:100%;border-collapse:collapse;font:13px monospace;text-align:left;white-space:nowrap}
+th,td{padding:16px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:400;opacity:.76;text-transform:uppercase;font-size:11px}
+td:last-child{color:var(--g)}#screen{overflow:auto;min-height:205px}
+.note{font-size:14px;max-width:760px;margin:14px 0 28px}
+@media(max-width:800px){nav a:first-child{display:none}.grid{grid-template-columns:1fr}section{padding:36px 0}.grid>div,article,#panel{padding:16px}nav{gap:10px}button{padding:12px 9px}header{flex-wrap:wrap;height:auto;padding:20px 0;gap:14px}main{padding-bottom:0}footer{flex-wrap:wrap}#story{min-height:190px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+#languages{display:flex;gap:2px;flex-wrap:wrap}
+#languages button{padding:7px 9px;color:#b1b8c5}
+#languages [aria-pressed=true]{color:#aacaFF;background:#1b263c}
+header{height:auto;min-height:84px;flex-wrap:wrap;padding:16px 0}
+@media(max-width:900px){nav{order:3;width:100%;flex-wrap:wrap}nav a:first-child{display:inline}}
+
+html:not(.ready) :is(button,input,#languages,#views,#steps,#bar){display:none}
+html:not(.ready) output{color:#aac6ff}
+#screen .snapshot{overflow:auto}
+
+.preferences{display:flex;align-items:center;gap:12px}
+#theme{width:40px;height:40px;padding:9px;color:#b9cfff;border-radius:6px}
+#theme:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+:root{color-scheme:dark}
+html:not([data-theme=light]) .sun,html[data-theme=light] .moon{display:none}
+html[data-theme=light]{color-scheme:light;--g:#087447;--y:#885600;--r:#b23128;--line:#cdd5e3}
+[data-theme=light] body{background:#f6f8fc;color:#151c2d}
+[data-theme=light] :is(header,section,footer,details,article){border-color:var(--line)}
+[data-theme=light] :is(p,nav,footer,#languages button){color:#46546a}
+[data-theme=light] :is(article,.grid>div){background:white}
+[data-theme=light] :is(em,small,.grid code,a:hover),html[data-theme=light] output{color:#264fb4}
+[data-theme=light] #theme{color:#a05b00;background:#fff6de;border-color:#e4cca4}
+[data-theme=light] #theme:hover{background:#ffedbb}
+[data-theme=light] #languages [aria-pressed=true]{color:#193e9c;background:#dce7ff}
+[data-theme=light] .cta{color:white;background:#2e56bc}
+[data-theme=light] .cta:hover{background:#1e419c}
+[data-theme=light] input{accent-color:#305bbe}
+[data-theme=light] #grid path{stroke:#99accd}
+@media(max-width:400px){.preferences{gap:4px}#languages button{padding:7px 5px}header{gap:8px}}
+</style>
+<header id="top"><b><em>▟▟</em> dumb-factory</b><nav><a href="#workflow" data-i18n="how"></a><a href="#risk">Change Risk</a><a href="#dashboard" data-i18n="panel"></a><a href="#faq">FAQ</a></nav><div class="preferences"><div id="languages"></div>
+<button id="theme" type="button" aria-label="Switch to light mode">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<g class="moon"><path d="M20.7 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11 11.1Z"/><path d="M16 2v5m-2.5-2.5h5M20 8v3m-1.5-1.5h3"/></g>
+<g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.5v3m0 15v3M1.5 12h3m15 0h3M4.6 4.6l2.1 2.1m10.6 10.6 2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g>
+</svg></button></div></header>
+<main><div><small>●　 AI SOFTWARE FACTORY</small>
+<h1>Dumb<br>Factory<em>.</em></h1>
+<h3 data-i18n="slogan"></h3>
+<p data-i18n="intro"></p>
+<a class="cta" href="#risk" data-i18n="tryRisk"></a>
+<p class="note" data-i18n="concept"></p></div>
+<svg viewBox="0 0 560 480" role="img" aria-label="Dumb Factory"><defs><pattern id="grid" width="56" height="28" patternUnits="userSpaceOnUse"><path d="M0 14L28 0L56 14L28 28Z" stroke="#283144" fill="none" stroke-width=".7"/></pattern><radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><mask id="m"><rect width="100%" height="100%" fill="url(#fade)"/></mask></defs><rect width="100%" height="100%" fill="url(#grid)" mask="url(#m)"/><g id="machine" stroke="#090e19" stroke-width="1.6" stroke-linejoin="round"></g></svg></main>
+<section id="workflow"><small data-i18n="workflowLabel"></small><h2 data-i18n="workflowTitle"></h2>
+<article><div id="steps"></div><div id="story" aria-live="polite"></div><button id="advance"></button></article></section>
+<section><small data-i18n="featuresLabel"></small><h2 data-i18n="featuresTitle"></h2>
+<div class="grid">
+<div><code>○──◇──○</code><h3 data-i18n="workflows"></h3><p data-i18n="custom"></p></div>
+<div><code>▂▄▆█　 24/100</code><h3>Change Risk</h3><p data-i18n="assessment"></p></div>
+<div><code>⑂ → main</code><h3 data-i18n="auto"></h3><p data-i18n="merge"></p></div>
+<div><code>▥　 <span data-i18n="slots"></span></code><h3 data-i18n="panel"></h3><p data-i18n="dashboard"></p></div></div></section>
+<section id="risk"><small data-i18n="riskLabel"></small><h2 data-i18n="riskTitle"></h2>
+<p class="note" data-i18n="riskNote"></p>
+<div class="grid"><div>
+<label><span data-i18n="score"></span> <output id="rv" for="riskValue"></output><input type="range" id="riskValue" value="24" min="0" max="100"></label>
+<label><span data-i18n="lower"></span> <output id="lv" for="low"></output><input type="range" id="low" value="30" min="1" max="98"></label>
+<label><span data-i18n="upper"></span> <output id="hv" for="high"></output><input type="range" id="high" value="69" min="2" max="99"></label>
+<button id="reset" data-i18n="reset"></button></div>
+<div id="result" aria-live="polite"><small>PR #58　 /　 CHANGE RISK</small><div><span id="score"></span> / 100</div><div id="bar"><i id="marker"></i></div><h3 id="decision"></h3><p id="reason"></p></div></div></section>
+<section id="dashboard"><small data-i18n="dashboardLabel"></small><h2 data-i18n="dashboardTitle"></h2>
+<div id="panel"><div class="row"><b>▟▟ dumb-factory / dashboard</b></div><div id="views"></div><div id="screen" aria-live="polite"></div></div></section>
+<section id="faq"><small>05 / FAQ</small><h2 data-i18n="faq"></h2>
+<details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
+<details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+<details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
+<details><summary data-i18n="q4"></summary><p data-i18n="a4"></p></details></section>
+<footer><a href="#workflow" data-i18n="example"></a><a href="#top" data-i18n="top"></a></footer>
+<script>
+let art=''
+function face(fill,d){art+='<path fill="'+fill+'" d="M'+d+'Z"/>'}
+let blue=['#afcaff','#658ff0','#3458ad'],dark=['#42516a','#233047','#131d30'],light=['#e6efff','#a6bdea','#708cc5']
+function box(x,y,w,d,h,c=blue){
+face(c[1],x+' '+y+'l'+w+' '+w/2+'v-'+h+'l-'+w+' -'+w/2)
+face(c[2],(x+w)+' '+(y+w/2)+'l'+d+' -'+d/2+'v-'+h+'l-'+d+' '+d/2)
+face(c[0],x+' '+(y-h)+'l'+d+' -'+d/2+' '+w+' '+w/2+' -'+d+' '+d/2)}
+box(94,291,206,178,19,dark)
+box(108,274,180,150,106)
+for(let x of [214,264]){
+box(x,130+(x-214)/2,28,28,83,dark)
+for(let h of [46,76])box(x-2,130+(x-214)/2-h,32,32,10,light)}
+for(let i=2;i>=0;i--){
+let x=108+i*60,y=168+i*30
+face('#87aaff',x+' '+y+'l60 30v-46')
+face('#2c50a3',(x+60)+' '+(y+30)+'v-46l150 -75v46')
+face('#aac6ff',x+' '+y+'l60 -16 150 -75 -60 16')
+for(let j=0;j<6;j++)face('#162841',(x+64+j*24)+' '+(y-12-j*12)+'l18 -9v19l-18 9')}
+for(let i=0;i<8;i++)box(119+i*20,216+i*10,13,1,26,dark)
+for(let i=0;i<4;i++)box(119+i*12,250+i*6,7,1,8,light)
+box(318,303,7,78,79,dark)
+box(327,296,1,60,64,['#111','#111','#080d19'])
+for(let i=0;i<5;i++)box(328,233+i*5,1,60,4,blue)
+for(let i=0;i<2;i++)box(364+i*76,349+i*38,12,52,48,dark)
+box(315,299,170,76,15,dark)
+for(let i=0;i<17;i++)box(316+i*10,284+i*5,8,74,3,dark)
+for(let i of [0,1]){
+let x=347+i*75,y=294+i*37.5
+box(x,y,39,39,39,i?light:blue)
+art+='<text transform="translate('+(x+5)+' '+(y-16)+') skewY(26.56)" stroke="none" font-family="monospace" font-size="16" font-weight="bold" fill="#101b33">'+(i?'PR':'&lt;/&gt;')+'</text>'}
+machine.innerHTML=art
+const el=id=>document.getElementById(id)
+
+const storageKey='dumb-factory.language'
+function initialLanguage(){
+ try {
+  const saved=localStorage.getItem(storageKey)
+  if(locales.has(saved)) return saved
+ } catch {}
+ const primary=(navigator.languages?.[0] || navigator.language || 'en').toLowerCase().split('-')[0]
+ return locales.has(primary)?primary:'en'
+}
+let copy, stage=0, view=0
+function renderTabs(id,names,current,onSelect){
+ const root=el(id)
+ names.forEach((name,i)=>{
+  let button=root.children[i]
+  if(!button){button=document.createElement('button');root.appendChild(button)}
+  button.textContent=name
+  button.className=i===current?'active':''
+  button.setAttribute('aria-pressed',String(i===current))
+  button.onclick=()=>onSelect(i)
+ })
+}
+function showStage(i){
+ stage=i
+ renderTabs('steps',copy.flow.map(([name],j)=>'0'+(j+1)+'　'+name),stage,showStage)
+ const [,title,text]=copy.flow[i]
+ el('story').innerHTML='<h3></h3><p></p>'
+ el('story').firstChild.textContent=title
+ el('story').lastChild.textContent=text
+ el('advance').textContent=i===copy.flow.length-1?copy.restart:copy.next
+}
+el('advance').onclick=()=>showStage((stage+1)%copy.flow.length)
+const [risk,lo,hi]=['riskValue','low','high'].map(el)
+function update(){
+const r=+risk.value,l=+lo.value,h=+hi.value
+lo.max=h-1;hi.min=l+1
+el('score').textContent=el('rv').textContent=r
+el('lv').textContent=l;el('hv').textContent=h
+let state=r<l?0:r>h?2:1
+el('decision').textContent=copy.decisions[state]
+el('score').style.color=el('decision').style.color=['var(--g)','var(--y)','var(--r)'][state]
+el('reason').textContent=copy.reasons[state].replace('{low}',l).replace('{high}',h)
+el('bar').style.background='linear-gradient(to right,var(--g) '+l+'%,var(--y) '+l+'% '+h+'%,var(--r) '+h+'%)'
+el('marker').style.left=r+'%'}
+for(const input of [risk,lo,hi])input.oninput=update
+el('reset').onclick=()=>{lo.max=98;hi.min=2;risk.value=24;lo.value=30;hi.value=69;update()}
+
+function showView(i){
+ view=i
+ renderTabs('views',copy.views.map(row=>row[0]),i,showView)
+ const table=document.createElement('table')
+ copy.views[i].slice(1).forEach((line,j)=>{
+  const row=table.insertRow()
+  for(const value of line.split('|')){
+   const cell=document.createElement(j?'td':'th')
+   cell.textContent=value
+   row.appendChild(cell)
+  }
+ })
+ el('screen').replaceChildren(table)
+}
+const themeKey='dumb-factory.theme'
+const root=document.documentElement
+try{if(localStorage.getItem(themeKey)==='light')root.dataset.theme='light'}catch{}
+function labelTheme(){
+ const action=root.dataset.theme==='light'?copy.dark:copy.light
+ el('theme').title=action
+ el('theme').setAttribute('aria-label',action)
+}
+el('theme').onclick=()=>{
+ root.dataset.theme=root.dataset.theme==='light'?'dark':'light'
+ labelTheme()
+ try{localStorage.setItem(themeKey,root.dataset.theme)}catch{}
+}
+function applyLanguage(code){
+ copy={...locales.get('en'),...locales.get(code)}
+ document.documentElement.lang=code
+ document.querySelectorAll('[data-i18n]').forEach(node=>node.textContent=copy[node.dataset.i18n])
+ document.querySelector('main svg').setAttribute('aria-label',copy.illustration)
+ for(const button of el('languages').children)button.setAttribute('aria-pressed',String(button.lang===code))
+ labelTheme()
+ showStage(stage)
+ showView(view)
+ update()
+}
+for(const [code,messages] of locales){
+ const button=document.createElement('button')
+ button.textContent=code.toUpperCase()
+ button.lang=code
+ button.title=messages.language
+ button.setAttribute('aria-label',messages.language)
+ button.onclick=()=>{
+  applyLanguage(code)
+  try{localStorage.setItem(storageKey,code)}catch{}
+ }
+ el('languages').appendChild(button)
+}
+applyLanguage(initialLanguage())
+document.documentElement.className='ready'
+</script></html>
