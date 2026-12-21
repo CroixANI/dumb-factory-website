@@ -15,7 +15,15 @@ for(let b of ids.languages.children){b.onclick();assert.equal(document.documentE
 ids.theme.onclick();assert.equal(document.documentElement.dataset.theme,lang==='fr'?'light':'dark');console.log(lang,stored,'OK')}
 
 const staticPage=html.replace(/<script>[^]*?<\/script>/g,'')
-assert.equal(staticPage.match(/<table>/g).length,5)
+const staticDashboard=staticPage.match(/<section id="dashboard">([^]*?)<\/section>/)[1]
+assert.equal(staticDashboard.match(/<table>/g).length,5)
+const staticRoadmap=staticPage.match(/<section id="roadmap"[^>]*>([^]*?)<\/section>/)[1]
+const targets=Array.from(staticRoadmap.matchAll(/<th scope="row">([^<]+)<\/th>/g),match=>match[1])
+const sourceTargets=Array.from(fs.readFileSync('src/roadmap.md','utf8').matchAll(/^\| (\d[^|]*?) \|/gm),match=>match[1])
+assert(targets.length>0)
+assert.deepEqual(targets,sourceTargets)
+assert.equal(new Set(targets).size,targets.length)
+assert(staticPage.includes('href="#roadmap" data-i18n="roadmap">Roadmap</a>'))
 assert(staticPage.includes('The changes reach main'))
 assert(!staticPage.includes('../index.html'))
 assert(!staticPage.includes(' src='))
