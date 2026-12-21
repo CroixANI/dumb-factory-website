@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title data-i18n="title"></title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <script>
 const locales = new Map()
 function registerLocale(messages) {
@@ -14,6 +15,8 @@ function registerLocale(messages) {
 :root{--g:#5fd39a;--y:#f5c96a;--r:#ff8a80;--line:#2e3238}
 section{padding:60px 0}main{padding:38px 0}h1{font-size:clamp(72px,8vw,116px)}h3{margin:12px 0;font-weight:550;letter-spacing:-.03em}
 main h3{font-size:clamp(20px,2vw,29px)}main p{font-size:17px}
+.project-status{display:inline-flex;align-items:center;gap:8px;letter-spacing:.08em;text-transform:uppercase}
+.project-status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 button{color:inherit}button:hover,button.active{background:#8fb0ff22;color:inherit}
 button.active{box-shadow:inset 0 -2px #8fb0ff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
@@ -22,7 +25,8 @@ button.active{box-shadow:inset 0 -2px #8fb0ff}
 #steps,#views{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 #steps button{flex:auto}
 #story{padding:16px 0;min-height:145px}#story p{margin:0}
-#advance,#theme{border:1px solid #808da966;padding:10px 14px}
+#advance,#theme,#github{border:1px solid #808da966}
+#advance{padding:10px 14px}
 label{display:block;margin:20px 0;font-size:14px}
 output{float:right;font:16px monospace;color:#aac6ff}
 input{display:block;width:100%;margin:12px 0;height:20px;accent-color:#8fb0ff;cursor:pointer}
@@ -37,6 +41,13 @@ table{width:100%;border-collapse:collapse;font:13px monospace;text-align:left;wh
 th,td{padding:16px 10px;border-bottom:1px solid var(--rule)}
 th{font-weight:400;opacity:.76;text-transform:uppercase;font-size:11px}
 td:last-child{color:var(--g)}#screen{overflow:auto;min-height:205px}
+#roadmap table{white-space:normal;--rule:var(--line)}
+#roadmap :is(th,td){vertical-align:top}
+#roadmap tbody th{font-size:13px;font-weight:600;opacity:1;white-space:nowrap}
+#roadmap td:last-child{font:15px/1.5 system-ui;color:inherit;overflow-wrap:anywhere}
+#roadmap td[data-i18n=roadmapReleased]{color:var(--g)}
+#roadmap td[data-i18n=roadmapNext]{color:var(--y)}
+#roadmap a{display:inline-block;margin-top:18px;text-decoration:underline;text-underline-offset:.2em}
 .note{font-size:14px;max-width:760px;margin:14px 0 28px}
 @media(max-width:800px){nav a:first-child{display:none}.grid{grid-template-columns:1fr}section{padding:36px 0}.grid>div,article,#panel{padding:16px}nav{gap:10px}button{padding:12px 9px}header{flex-wrap:wrap;height:auto;padding:20px 0;gap:14px}main{padding-bottom:0}footer{flex-wrap:wrap}#story{min-height:190px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -45,15 +56,18 @@ td:last-child{color:var(--g)}#screen{overflow:auto;min-height:205px}
 #languages button{padding:7px 9px;color:#b1b8c5}
 #languages [aria-pressed=true]{color:#aacaFF;background:#1b263c}
 header{height:auto;min-height:84px;flex-wrap:wrap;padding:16px 0}
-@media(max-width:900px){nav{order:3;width:100%;flex-wrap:wrap}nav a:first-child{display:inline}}
+@media(max-width:980px){nav{order:3;width:100%;flex-wrap:wrap}nav a:first-child{display:inline}}
 
 html:not(.ready) :is(button,input,#languages,#views,#steps,#bar){display:none}
 html:not(.ready) output{color:#aac6ff}
 #screen .snapshot{overflow:auto}
 
 .preferences{display:flex;align-items:center;gap:12px}
-#theme{width:40px;height:40px;padding:9px;color:#b9cfff;border-radius:6px}
-#theme:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#theme,#github{width:40px;height:40px;border-radius:6px}
+#theme{padding:9px;color:#b9cfff}
+#github{padding:4px;color:#e8e9eb}
+#github:hover{background:#8fb0ff22}
+:is(#theme,#github):focus-visible{outline:2px solid currentColor;outline-offset:3px}
 :root{color-scheme:dark}
 html:not([data-theme=light]) .sun,html[data-theme=light] .moon{display:none}
 html[data-theme=light]{color-scheme:light;--g:#087447;--y:#885600;--r:#b23128;--line:#cdd5e3}
@@ -64,25 +78,31 @@ html[data-theme=light]{color-scheme:light;--g:#087447;--y:#885600;--r:#b23128;--
 [data-theme=light] :is(em,small,.grid code,a:hover),html[data-theme=light] output{color:#264fb4}
 [data-theme=light] #theme{color:#a05b00;background:#fff6de;border-color:#e4cca4}
 [data-theme=light] #theme:hover{background:#ffedbb}
+[data-theme=light] #github{color:#202329;border-color:var(--line)}
 [data-theme=light] #languages [aria-pressed=true]{color:#193e9c;background:#dce7ff}
 [data-theme=light] .cta{color:white;background:#2e56bc}
 [data-theme=light] .cta:hover{background:#1e419c}
 [data-theme=light] input{accent-color:#305bbe}
 [data-theme=light] #grid path{stroke:#99accd}
 @media(max-width:400px){.preferences{gap:4px}#languages button{padding:7px 5px}header{gap:8px}}
+@media(max-width:340px){header>b{font-size:13px}}
 </style>
-<header id="top"><b><em>▟▟</em> dumb-factory</b><nav><a href="#workflow" data-i18n="how"></a><a href="#risk">Change Risk</a><a href="#dashboard" data-i18n="panel"></a><a href="#faq">FAQ</a></nav><div class="preferences"><div id="languages"></div>
+<header id="top"><b><em>▟▟</em> dumb-factory</b><nav><a href="#workflow" data-i18n="how"></a><a href="#risk">Change Risk</a><a href="#dashboard" data-i18n="panel"></a><a href="#roadmap" data-i18n="roadmap"></a><a href="#faq">FAQ</a></nav><div class="preferences"><div id="languages"></div>
 <button id="theme" type="button" aria-label="Switch to light mode">
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 <g class="moon"><path d="M20.7 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11 11.1Z"/><path d="M16 2v5m-2.5-2.5h5M20 8v3m-1.5-1.5h3"/></g>
 <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.5v3m0 15v3M1.5 12h3m15 0h3M4.6 4.6l2.1 2.1m10.6 10.6 2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g>
-</svg></button></div></header>
-<main><div><small>●　 AI SOFTWARE FACTORY</small>
+</svg></button>
+<a id="github" href="https://github.com/CroixANI/dumb-factory" aria-label="dumb-factory · GitHub" title="dumb-factory · GitHub">
+<!-- Invertocat from https://brand.github.com/foundations/logo -->
+<svg viewBox="0 0 128 128" aria-hidden="true" fill="currentColor">
+<path d="M56.7937 84.9688C44.4187 83.4688 35.7 74.5625 35.7 63.0313C35.7 58.3438 37.3875 53.2813 40.2 49.9063C38.9812 46.8125 39.1687 40.25 40.575 37.5313C44.325 37.0625 49.3875 39.0313 52.3875 41.75C55.95 40.625 59.7 40.0625 64.2937 40.0625C68.8875 40.0625 72.6375 40.625 76.0125 41.6563C78.9187 39.0313 84.075 37.0625 87.825 37.5313C89.1375 40.0625 89.325 46.625 88.1062 49.8125C91.1062 53.375 92.7 58.1563 92.7 63.0313C92.7 74.5625 83.9812 83.2813 71.4187 84.875C74.6062 86.9375 76.7625 91.4375 76.7625 96.5938L76.7625 106.344C76.7625 109.156 79.1062 110.75 81.9187 109.625C98.8875 103.156 112.2 86.1875 112.2 65.1875C112.2 38.6563 90.6375 17 64.1062 17C37.575 17 16.2 38.6562 16.2 65.1875C16.2 86 29.4187 103.25 47.2312 109.719C49.7625 110.656 52.2 108.969 52.2 106.438L52.2 98.9375C50.8875 99.5 49.2 99.875 47.7 99.875C41.5125 99.875 37.8562 96.5 35.2312 90.2188C34.2 87.6875 33.075 86.1875 30.9187 85.9063C29.7937 85.8125 29.4187 85.3438 29.4187 84.7813C29.4187 83.6563 31.2937 82.8125 33.1687 82.8125C35.8875 82.8125 38.2312 84.5 40.6687 87.9688C42.5437 90.6875 44.5125 91.9063 46.8562 91.9063C49.2 91.9063 50.7 91.0625 52.8562 88.9063C54.45 87.3125 55.6687 85.9063 56.7937 84.9688Z"/>
+</svg></a></div></header>
+<main><div><small class="project-status" data-i18n="projectStatus"></small>
 <h1>Dumb<br>Factory<em>.</em></h1>
 <h3 data-i18n="slogan"></h3>
 <p data-i18n="intro"></p>
-<a class="cta" href="#risk" data-i18n="tryRisk"></a>
-<p class="note" data-i18n="concept"></p></div>
+<a class="cta" href="#risk" data-i18n="tryRisk"></a></div>
 <svg viewBox="0 0 560 480" role="img" aria-label="Dumb Factory"><defs><pattern id="grid" width="56" height="28" patternUnits="userSpaceOnUse"><path d="M0 14L28 0L56 14L28 28Z" stroke="#283144" fill="none" stroke-width=".7"/></pattern><radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><mask id="m"><rect width="100%" height="100%" fill="url(#fade)"/></mask></defs><rect width="100%" height="100%" fill="url(#grid)" mask="url(#m)"/><g id="machine" stroke="#090e19" stroke-width="1.6" stroke-linejoin="round"></g></svg></main>
 <section id="workflow"><small data-i18n="workflowLabel"></small><h2 data-i18n="workflowTitle"></h2>
 <article><div id="steps"></div><div id="story" aria-live="polite"></div><button id="advance"></button></article></section>
@@ -90,7 +110,7 @@ html[data-theme=light]{color-scheme:light;--g:#087447;--y:#885600;--r:#b23128;--
 <div class="grid">
 <div><code>○──◇──○</code><h3 data-i18n="workflows"></h3><p data-i18n="custom"></p></div>
 <div><code>▂▄▆█　 24/100</code><h3>Change Risk</h3><p data-i18n="assessment"></p></div>
-<div><code>⑂ → main</code><h3 data-i18n="auto"></h3><p data-i18n="merge"></p></div>
+<div><code>⑂ → main</code><h3 data-i18n="humanMerge"></h3><p data-i18n="merge"></p></div>
 <div><code>▥　 <span data-i18n="slots"></span></code><h3 data-i18n="panel"></h3><p data-i18n="dashboard"></p></div></div></section>
 <section id="risk"><small data-i18n="riskLabel"></small><h2 data-i18n="riskTitle"></h2>
 <p class="note" data-i18n="riskNote"></p>
@@ -102,6 +122,16 @@ html[data-theme=light]{color-scheme:light;--g:#087447;--y:#885600;--r:#b23128;--
 <div id="result" aria-live="polite"><small>PR #58　 /　 CHANGE RISK</small><div><span id="score"></span> / 100</div><div id="bar"><i id="marker"></i></div><h3 id="decision"></h3><p id="reason"></p></div></div></section>
 <section id="dashboard"><small data-i18n="dashboardLabel"></small><h2 data-i18n="dashboardTitle"></h2>
 <div id="panel"><div class="row"><b>▟▟ dumb-factory / dashboard</b></div><div id="views"></div><div id="screen" aria-live="polite"></div></div></section>
+<section id="roadmap" aria-labelledby="roadmap-title">
+<h2 id="roadmap-title" data-i18n="roadmap"></h2>
+<p class="note" data-i18n="roadmapNote"></p>
+<table aria-labelledby="roadmap-title">
+<thead><tr><th scope="col" data-i18n="roadmapTarget"></th><th scope="col" data-i18n="roadmapStatus"></th><th scope="col" data-i18n="roadmapChanges"></th></tr></thead>
+<tbody>
+<!-- roadmap rows -->
+</tbody></table>
+<a href="https://github.com/CroixANI/dumb-factory/blob/main/docs/roadmap.md#public-roadmap" data-i18n="roadmapLink"></a>
+</section>
 <section id="faq"><small>05 / FAQ</small><h2 data-i18n="faq"></h2>
 <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
 <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
