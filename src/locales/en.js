@@ -1,34 +1,34 @@
 registerLocale({
-  "title": "Dumb Factory — From issue to merge",
+  "title": "Dumb Factory — From issue to pull request",
   "how": "How it works",
-  "intro": "From GitHub issue to merge. You define the workflow and set the risk limit for automatic merges. AI agents write the code and review the changes.",
-  "tryRisk": "Try Change Risk　↓",
-  "concept": "Product concept · Auto-merge in development",
-  "workflowLabel": "01 / WORKFLOW　 ·　 DEMO #142",
+  "intro": "Turn GitHub issues into pull requests. Run local AI coding agents in parallel, automate reviews and decide when to merge.",
+  "tryRisk": "Explore the risk concept ↓",
+  "concept": "Available today · Human-controlled merges",
+  "workflowLabel": "01 / WORKFLOW · EXAMPLE #142",
   "workflowTitle": "Follow an issue",
   "featuresLabel": "02 / FEATURES",
-  "featuresTitle": "Your team sets the rules",
-  "custom": "Build your own workflow. Start a new feature with a planning step, or start a bug fix with a failing test.",
-  "assessment": "The risk score determines what happens next for each pull request. Set thresholds that fit your project.",
-  "merge": "Let the factory merge low-risk changes. High-risk pull requests stay open until someone reviews them.",
-  "dashboard": "Track parallel tasks on static dashboard pages. Compare run times, token usage and costs.",
-  "riskLabel": "03 / CHANGE RISK　 ·　 INTERACTIVE DEMO",
-  "riskTitle": "When can the factory merge on its own?",
-  "riskNote": "Adjust the score and both thresholds. The 0–100 scale and the extra check in the middle range are examples.",
+  "featuresTitle": "Available today and planned features",
+  "custom": "Planned for 0.1.0. JSON blueprints will let you define stages and human approval steps.",
+  "assessment": "Research for 0.1.x. The simulator illustrates how a risk score could inform review.",
+  "merge": "Concept only. The factory never merges a pull request. A person makes the final decision.",
+  "dashboard": "Available today. Track parallel work, run times and reported token usage and costs.",
+  "riskLabel": "03 / CHANGE RISK · CONCEPT SIMULATOR",
+  "riskTitle": "How could risk guide a merge decision?",
+  "riskNote": "These scores, thresholds and actions are hypothetical. No released version makes merge decisions.",
   "score": "Change risk",
   "lower": "Auto-merge below",
   "upper": "Human review above",
   "reset": "↺ Reset thresholds and score",
-  "dashboardLabel": "04 / DASHBOARD　 ·　 SAMPLE DATA",
+  "dashboardLabel": "04 / DASHBOARD · ILLUSTRATIVE DATA",
   "dashboardTitle": "What are the agents working on?",
   "light": "Switch to light mode",
   "faq": "Frequently asked questions",
   "q1": "Does every pull request need a human review?",
-  "a1": "No. The planned auto-merge feature will let the factory merge changes below the lower risk threshold. Above the upper threshold, a person must decide.",
+  "a1": "The factory never merges a PR. Maintainers decide when to merge under their repository rules.",
   "q2": "What happens exactly at a threshold?",
   "a2": "In this demo, both thresholds belong to the middle range. With thresholds of 30 and 69, scores up to 29 allow auto-merge and scores of 70 or more require human review.",
   "q3": "Can I change the order of the steps?",
-  "a3": "Custom workflows are planned. Issue #142 shows one possible sequence.",
+  "a3": "The current workflow has a fixed order. Configurable JSON blueprints are planned for 0.1.0.",
   "q4": "Is this live project data?",
   "a4": "No. The dashboard shows a sample run. Actions on this page do not change a repository or start agents.",
   "example": "Example workflow",
@@ -70,14 +70,14 @@ registerLocale({
       "The agent checks that the initial request does not count as a retry. The client can contact the service four times in total."
     ],
     [
-      "Change Risk",
-      "Risk score of 24 out of 100",
-      "The auto-merge threshold in this example is 30. A score of 24 is below that limit, so no human review is required."
+      "Decision",
+      "A maintainer reviews the result",
+      "A person inspects the diff and checks CI before deciding whether to merge."
     ],
     [
       "Merge",
       "The changes reach main",
-      "The factory merges PR #58 into main. Try the simulator below to see how different thresholds would affect the decision."
+      "The maintainer merges PR #58 on GitHub. The factory observes the result."
     ]
   ],
   "views": [
@@ -97,10 +97,10 @@ registerLocale({
     ],
     [
       "Workflow",
-      "Issue|Coding|Review|Risk|Merge",
+      "Issue|Coding|Review|Decision|Merge",
       "#142|Running|—|—|—",
       "#141|✓|Running|—|—",
-      "#139|✓|✓|18|✓ Merged"
+      "#139|✓|✓|Human|✓ Merged"
     ],
     [
       "Usage & Cost",
